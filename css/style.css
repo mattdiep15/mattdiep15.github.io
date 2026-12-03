@@ -1093,6 +1093,9 @@ main.section { padding-bottom: 32vh; }
 .tl-card.open .tl-details li:nth-child(7) { transition-delay: 1.05s; }
 .tl-card.open .tl-details li:nth-child(8) { transition-delay: 1.2s; }
 .tl-card.open .tl-details li:nth-child(9) { transition-delay: 1.35s; }
+.tl-card.open .tl-details li:nth-child(10) { transition-delay: 1.5s; }
+.tl-card.open .tl-details li:nth-child(11) { transition-delay: 1.65s; }
+.tl-card.open .tl-details li:nth-child(12) { transition-delay: 1.8s; }
 
 /* no-JS: expander can't open, so show details statically */
 html.no-js .tl-details { grid-template-rows: 1fr; padding-top: 0.8rem; }
