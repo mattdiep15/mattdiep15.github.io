@@ -45,12 +45,12 @@
     images: [
       'images/thumb/sunset.jpg',             // M
       'images/thumb/chopper.avif',           // a
-      'images/thumb/smiski.jpg',             // the FIRST t
+      'images/thumb/snowman.jpg',            // the FIRST t
       'images/thumb/PalaceFineArts.jpg',     // the SECOND t
       'images/wailord.jpg',                  // h
       'images/campanille.jpg',               // the FIRST e (in "thew")
       'images/thumb/MOMA.jpg',               // w
-      'images/thumb/dessert.jpg',            // D
+      'images/thumb/gingerbread.jpg',        // D
       'images/world_tree.jpg',               // i
       'images/thumb/abandonedhutphoto.jpg',  // the second e (in "Diep")
       'images/thumb/llama.jpg'               // p
@@ -64,12 +64,12 @@
     sizes: [
       [0.87, 1.15],   // M — sunset, tall (3:4 source)
       [0.89, 0.89],   // a — chopper, 15% smaller
-      [0.87, 1.15],   // t (first) — smiski, tall (3:4 source)
+      [0.87, 1.15],   // t (first) — snowman, tall (3:4 source)
       [1.05, 1.18],   // t (second) — PalaceFineArts, slightly taller
       [1.28, 0.80],   // h — wailord, wide (1.65:1 source)
       [1.05, 0.96],   // e (thew) — campanille, near-square
       [1.02, 1.00],   // w — MOMA
-      [0.87, 1.15],   // D — dessert, tall (3:4 source)
+      [0.87, 1.15],   // D — gingerbread, tall (3:4 source)
       [0.87, 1.15],   // i — world_tree, tall (3:4 source)
       [1.25, 1.05],   // e (Diep) — abandonedhut, wider
       [0.87, 1.15]    // p — llama, tall (3:4 source)
