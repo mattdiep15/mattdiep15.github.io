@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    PROTOTYPE (see bounce-demo.html). A candidate replacement for
    js/hero-sweep.js: the line drops in from the top-left, bounces along
-   "Matthew Diep" like a ball — landing on M, w and p and popping each one's
+   "Matthew Diep" like a ball — landing on M, the first t and D, popping each one's
    photo — then skips off the right edge in shrinking bounces, the tail
    following the head out.
 
@@ -11,11 +11,11 @@
    for the whole run, with no easing on top. Under those two, the flight
    between two landings is a parabola whose height is fixed by its width
    (apex h = k * span^2), so the bounce heights aren't chosen — they fall out
-   of the letter spacing. The only tuned height is the first bounce (M -> w),
+   of the letter spacing. The only tuned height is the widest bounce (t -> D),
    which sets the gravity; everything else follows from it:
      • the entry is a free fall from rest-height at the top-left, so where it
        starts horizontally is solved from the drop and the gravity
-     • after p the ball keeps bouncing, each hop losing energy (TUNE.restitution
+     • after D the ball keeps bouncing, each hop losing energy (TUNE.restitution
        scales the span, so the height drops by its square) until it is off the
        right edge.
 
@@ -60,12 +60,12 @@
 
   var TUNE = {
     // letters to land on:  M0 a1 t2 t3 h4 e5 w6 _7 D8 i9 e10 p11
-    targets: [0, 6, 11],
+    targets: [0, 2, 8],
 
     startDelayMs: 500,   // pause after the hero is revealed
     // Speed: seconds from entering to landing on the last target. Sets the
     // horizontal speed; gravity is scaled with it so the shape is unchanged.
-    toLast: 0.9,
+    toLast: 0.65,
     trailSec: 0.3,       // how far each layer's tail trails its head, in seconds
     holdMs: 700,         // photo dwell before the synthetic mouseleave
 
@@ -73,8 +73,10 @@
     // the one above. Colours: --trail-1 (head) .. --trail-N in css/style.css.
     trail: { layers: 3, stagger: 0.1 },
 
-    // Height of the first bounce (M -> w), as a fraction of the hero height.
-    // This sets the gravity; every other height is derived from it.
+    // Height of the widest bounce between targets (t -> D), as a fraction of
+    // the hero height. This sets the gravity; every other height is derived
+    // from it. Keyed to the widest rather than the first hop because M -> t is
+    // so short that tuning it would send t -> D far off the top.
     firstApex: 0.28,
     // ...capped relative to that bounce's width, so tight letter spacing
     // (phones) gives a lower bounce rather than a needle-thin spike
@@ -91,7 +93,7 @@
 
   var MOBILE = {
     thickness: 10,
-    toLast: 0.8
+    toLast: 0.58
   };
 
   var C = TUNE;
@@ -188,8 +190,9 @@
     var i;
 
     if (from < 0) {
-      // gravity from the first bounce: its apex h1 over its span L1
-      var L1 = Math.abs(pts[1].x - pts[0].x);
+      // gravity from the widest bounce: its apex h1 over its span L1
+      var L1 = 1;
+      for (i = 1; i < pts.length; i++) L1 = Math.max(L1, Math.abs(pts[i].x - pts[i - 1].x));
       var h1 = Math.min(C.firstApex * H, C.maxApex * L1);
       k = h1 / (L1 * L1);
 
