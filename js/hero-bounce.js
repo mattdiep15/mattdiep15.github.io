@@ -81,6 +81,12 @@
     // ...capped relative to that bounce's width, so tight letter spacing
     // (phones) gives a lower bounce rather than a needle-thin spike
     maxApex: 0.9,
+    // Lowest a hop between targets may be, fraction of hero height (never more
+    // than the widest bounce). M -> t is so short its natural arc is a tiny
+    // blip that pops both photos almost at once; this lofts it up so there's a
+    // beat between them. A higher hop is a longer flight under the same
+    // gravity, so the ball drifts across slower on that hop — still physical.
+    minApex: 0.2,
     startY: 0.05,        // height the entry falls from, fraction of hero height
     restitution: 0.7,    // after the last target: each hop's span x this
     exitX: 1.08,         // keep hopping until a landing is past this x fraction
@@ -170,14 +176,21 @@
   var box, W, H;
   var vx = 0;      // horizontal speed, px/s — fixed for the run
   var k = 0;       // apex height per span^2 — i.e. gravity / (8 vx^2), fixed
+  var minH = 0;    // lowest apex for a hop between targets, px
   var arcs = [];   // arcs[0] = entry, then landing-to-landing hops
 
   // a hop between two landings at the same height: under constant gravity and
   // speed its apex is k * span^2 above them; a control point 2h up puts the
-  // Bezier's apex exactly h up
-  function hop(p0, p1) {
+  // Bezier's apex exactly h up. `floor` lofts a short hop higher than its
+  // natural k * span^2; its flight time then grows by `stretch` (time goes as
+  // sqrt(h) under fixed gravity), i.e. it crosses slower horizontally.
+  function hop(p0, p1, floor) {
     var span = Math.abs(p1.x - p0.x);
-    return arc(p0, p1, Math.min(p0.y, p1.y) - 2 * k * span * span);
+    var natural = k * span * span;
+    var h = Math.max(natural, floor || 0);
+    var a = arc(p0, p1, Math.min(p0.y, p1.y) - 2 * h);
+    a.stretch = natural > 0 ? Math.sqrt(h / natural) : 1;
+    return a;
   }
 
   // (re)build every arc after landing `from` (-1 = from the start). Arcs up to
@@ -195,6 +208,7 @@
       for (i = 1; i < pts.length; i++) L1 = Math.max(L1, Math.abs(pts[i].x - pts[i - 1].x));
       var h1 = Math.min(C.firstApex * H, C.maxApex * L1);
       k = h1 / (L1 * L1);
+      minH = Math.min(C.minApex * H, h1);
 
       // entry: a free fall from rest-height. Dropping dy under the same gravity
       // covers sqrt(dy / 4k) horizontally — a parabola with its apex at the
@@ -208,7 +222,7 @@
 
     var prev = keep.length ? keep[keep.length - 1].p1 : next[0].p1;
     for (i = from + 1; i < pts.length; i++) {
-      next.push(hop(prev, pts[i]));
+      next.push(hop(prev, pts[i], minH));
       prev = pts[i];
     }
 
@@ -235,7 +249,7 @@
     var t = 0;
     arcs.forEach(function (a) {
       a.t0 = t;
-      t += Math.abs(a.p1.x - a.p0.x) / vx;
+      t += Math.abs(a.p1.x - a.p0.x) / vx * (a.stretch || 1);
       a.t1 = t;
     });
   }
