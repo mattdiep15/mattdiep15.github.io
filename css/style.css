@@ -771,6 +771,102 @@ main.section { padding-bottom: 32vh; }
   .back-link:hover { color: var(--ink); }
 }
 
+/* ── Site history (history.html): text, then a slideshow (js/history.js) ── */
+.history-list { list-style: none; }
+
+.history-item { padding: clamp(2.5rem, 7vh, 4.5rem) 0; }
+.history-item:first-child { padding-top: 0; }
+.history-item + .history-item { border-top: 1px solid var(--line); }
+
+/* written in normal case in the HTML, shown lowercase like .display */
+.history-text { max-width: 66ch; margin-bottom: 1rem; text-transform: lowercase; }
+
+.history-meta { font-size: 0.89rem; color: var(--muted); }
+
+.history-item h2 {
+  margin: 0.5rem 0 0.7rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.history-caption { line-height: 1.55; text-wrap: pretty; }
+
+.show-track {
+  display: flex;
+  gap: 12px; /* keeps sub-pixel rounding from showing a sliver of the next slide */
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.show-track::-webkit-scrollbar { display: none; }
+
+.show-track li {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.show-track img { width: 100%; height: auto; }
+
+.show-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+/* no JS: nothing drives the buttons, so leave just the scrolling track */
+.no-js .show-controls { display: none; }
+
+.show-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.3rem;
+  margin-right: auto;
+}
+
+.show-label,
+.show-arrow {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out);
+}
+
+.show-label { min-height: 40px; font-size: 0.95rem; }
+
+.show-label[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+}
+
+.show-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .show-label:hover { color: var(--ink); }
+  .show-arrow:hover { border-color: var(--ink); }
+}
+
 .project-list { display: flex; flex-direction: column; margin-top: 1rem; }
 
 /* open rows rather than boxed cards — a hairline between entries does the
@@ -1182,6 +1278,23 @@ html.no-js .tl-chevron { display: none; }
   letter-spacing: 0.08em;
   color: var(--paper-55);
 }
+
+/* full --paper, brighter than the credit above it, so it reads as a link */
+.closing-history {
+  margin-top: 0.4rem;
+  font-size: 0.89rem;
+  letter-spacing: 0.08em;
+}
+
+.closing-history a {
+  display: inline-block;
+  padding: 0.35rem 0.5rem;
+  color: var(--paper);
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+
+.closing-history a:focus-visible { outline-color: var(--paper); }
 
 .contact-links {
   display: flex;

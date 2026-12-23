@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History | Matthew Diep</title>
+  <link rel="icon" type="image/png" href="images/MD-icon.png" />
+  <meta property="og:title" content="History | Matthew Diep" />
+  <meta property="og:description" content="How the site design came to be." />
+  <meta property="og:image" content="images/LightLogo.png" />
+  <meta property="og:type" content="website" />
+
+  <!-- boot: no intro on this page; just handle the page-enter curtain -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.remove('no-js');
+      d.classList.add('js');
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        if (sessionStorage.getItem('pageTransition')) {
+          sessionStorage.removeItem('pageTransition');
+          if (!reduced) d.classList.add('page-enter');
+        }
+        // seeing any page counts as a visit — don't replay the intro later
+        sessionStorage.setItem('introSeen', '1');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Satoshi is self-hosted (see @font-face in css/style.css) — no font CDN.
+       Regular carries most of the page, so preload it; the stylesheet would
+       otherwise not request it until the CSS itself has parsed. -->
+  <link rel="preload" href="fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Floating pill nav — see the note in index.html -->
+  <nav id="pill-nav" aria-label="Main">
+    <ul id="pill-items">
+      <li><a href="index.html" data-transition>Home</a></li>
+      <li><a href="projects.html" data-transition>Projects</a></li>
+      <li><a href="index.html#experience" data-transition>Experience</a></li>
+      <li><a href="index.html#education" data-transition>Education</a></li>
+    </ul>
+    <button id="pill-toggle" aria-expanded="false" aria-controls="pill-items" aria-label="Open menu">
+      <span class="pill-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </nav>
+
+  <!-- ScrollSmoother transforms #smooth-content, which makes it a containing
+       block — every position:fixed layer must stay outside. See index.html. -->
+  <div id="smooth-wrapper">
+  <div id="smooth-content">
+
+  <main class="section" style="padding-top: clamp(6rem, 14vh, 9rem);">
+    <a href="index.html" class="back-link magnetic" data-transition>
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back home
+    </a>
+
+    <div class="section-head page-head">
+      <h1 class="display" data-reveal>history.</h1>
+      <p class="section-sub">how the site design came to be.</p>
+    </div>
+
+    <ol class="history-list">
+
+      <li class="history-item">
+        <div class="history-text">
+          <p class="history-meta">v1</p>
+          <h2>First Website!</h2>
+          <p class="history-caption">Starting to recruit for technical roles. Thought a personal website would be useful to display my projects. white on black background should be a safe bet so I just went with that. added my signature as the logo too.</p>
+        </div>
+        <div class="show" role="group" aria-label="Version 1 screenshots">
+          <div class="show-controls">
+            <div class="show-labels">
+              <button type="button" class="show-label">home</button>
+              <button type="button" class="show-label">experience</button>
+              <button type="button" class="show-label">education</button>
+              <button type="button" class="show-label">contact</button>
+            </div>
+            <button type="button" class="show-arrow show-prev" aria-label="Previous screenshot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="show-arrow show-next" aria-label="Next screenshot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <ul class="show-track">
+            <li><img src="images/history/v1.png" alt="A centered round portrait above Hi! I'm Matthew, on a starry black background" width="1440" height="900" /></li>
+            <li><img src="images/history/v1-experience.png" alt="Version 1, experience section" width="1440" height="900" loading="lazy" /></li>
+            <li><img src="images/history/v1-education.png" alt="Version 1, education section" width="1440" height="900" loading="lazy" /></li>
+            <li><img src="images/history/v1-contact.png" alt="Version 1, contact section" width="1440" height="900" loading="lazy" /></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="history-item">
+        <div class="history-text">
+          <p class="history-meta">v2</p>
+          <h2>Some Polishing</h2>
+          <p class="history-caption">saw some cool personal websites here and there, decided to give mine a revamped look. flipped to black on white this time around. designed a timeline for my experiences and started changing up some typography.</p>
+        </div>
+        <div class="show" role="group" aria-label="Version 2 screenshots">
+          <div class="show-controls">
+            <div class="show-labels">
+              <button type="button" class="show-label">home</button>
+              <button type="button" class="show-label">experience</button>
+              <button type="button" class="show-label">education</button>
+              <button type="button" class="show-label">contact</button>
+            </div>
+            <button type="button" class="show-arrow show-prev" aria-label="Previous screenshot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="show-arrow show-next" aria-label="Next screenshot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <ul class="show-track">
+            <li><img src="images/history/v2.png" alt="A round photo at the Palace of Fine Arts above the name Matthew Diep, on white" width="1440" height="900" loading="lazy" /></li>
+            <li><img src="images/history/v2-experience.png" alt="Version 2, experience section" width="1440" height="900" loading="lazy" /></li>
+            <li><img src="images/history/v2-education.png" alt="Version 2, education section" width="1440" height="900" loading="lazy" /></li>
+            <li><img src="images/history/v2-contact.png" alt="Version 2, contact section" width="1440" height="900" loading="lazy" /></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="history-item">
+        <div class="history-text">
+          <p class="history-meta">v3</p>
+          <h2>starting to actually design</h2>
+          <p class="history-caption">took big inspiration from GSAP animations and various awwwards.com websites. Those websites are a treat for the eyes. I had a lot of fun learning more about design and just scrolling through all the cool websites that are out there. changed the color scheme up from boring black and white. I added some clean animations including pictures to my name on the landing page. also added an extra touch for the holidays at the bottom just cause.</p>
+        </div>
+        <div class="show" role="group" aria-label="Version 3 screenshots">
+          <div class="show-controls">
+            <div class="show-labels">
+              <button type="button" class="show-label">home</button>
+              <button type="button" class="show-label">open letters</button>
+              <button type="button" class="show-label">experience</button>
+              <button type="button" class="show-label">education</button>
+              <button type="button" class="show-label">contact</button>
+            </div>
+            <button type="button" class="show-arrow show-prev" aria-label="Previous screenshot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="show-arrow show-next" aria-label="Next screenshot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <ul class="show-track">
+            <li><img src="images/history/v3.png" alt="The name Matthew Diep in large cream letters on deep navy" width="1440" height="900" loading="lazy" /></li>
+            <li><img src="images/history/v3-letters.png" alt="The same name with the M, first t and D replaced by photos" width="1440" height="900" loading="lazy" /></li>
+            <li><img src="images/history/v3-experience.png" alt="Version 3, experience section" width="1440" height="900" loading="lazy" /></li>
+            <li><img src="images/history/v3-education.png" alt="Version 3, education section" width="1440" height="900" loading="lazy" /></li>
+            <li><img src="images/history/v3-contact.png" alt="Version 3, contact section" width="1440" height="900" loading="lazy" /></li>
+          </ul>
+        </div>
+      </li>
+
+    </ol>
+  </main>
+
+  <footer>
+    <p>designed by matthew</p>
+  </footer>
+
+  </div><!-- /#smooth-content -->
+  </div><!-- /#smooth-wrapper -->
+
+  <!-- effect layers (inert without JS) — outside the wrapper, see above -->
+  <div id="grain" aria-hidden="true"></div>
+  <div id="curtain" aria-hidden="true"></div>
+
+  <!-- GSAP: ScrollSmoother only (this page has no split headings).
+       defer preserves order, so the plugins are ready before our modules. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js" defer></script>
+
+  <script src="js/scroll-bar.js" defer></script>
+  <script src="js/pill-nav.js" defer></script>
+  <!-- before smooth.js: it calls PageCurtain.sweep() for the in-page nav tabs -->
+  <script src="js/curtain.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/smooth.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/history.js" defer></script>
+</body>
+</html>
