@@ -285,6 +285,12 @@ html.no-js #pill-toggle,
   #pill-items a { font-size: 14px; letter-spacing: 0.01em; }
 }
 
+/* four links on the narrowest phones (320px) */
+@media (max-width: 350px) {
+  #pill-items { gap: 0.5rem; padding: 0 0.2rem 0 0.3rem; }
+  #pill-items a { font-size: 13px; letter-spacing: 0; }
+}
+
 /* ── Intro preloader ───────────────────────────────────────────────────────
    Markup is display:none by default; only html.intro-pending (set by the
    tiny inline script in <head> when JS is on, no reduced-motion, and the
@@ -1278,23 +1284,6 @@ html.no-js .tl-chevron { display: none; }
   letter-spacing: 0.08em;
   color: var(--paper-55);
 }
-
-/* full --paper, brighter than the credit above it, so it reads as a link */
-.closing-history {
-  margin-top: 0.4rem;
-  font-size: 0.89rem;
-  letter-spacing: 0.08em;
-}
-
-.closing-history a {
-  display: inline-block;
-  padding: 0.35rem 0.5rem;
-  color: var(--paper);
-  text-underline-offset: 0.3em;
-  text-decoration-thickness: 1px;
-}
-
-.closing-history a:focus-visible { outline-color: var(--paper); }
 
 .contact-links {
   display: flex;

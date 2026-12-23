@@ -121,15 +121,37 @@
     });
   });
 
-  // deep link (index.html#experience from the projects page): the smoother
-  // starts at 0, so honour the hash once everything has been measured.
-  if (window.location.hash) {
-    var deep = document.querySelector(window.location.hash);
-    if (deep) {
-      ScrollTrigger.addEventListener('refresh', function once() {
-        ScrollTrigger.removeEventListener('refresh', once);
-        smoother.scrollTo(deep, false, 'top ' + SMOOTH.anchorOffset + 'px');
+  /* deep link (index.html#experience from another page): the smoother starts
+     at 0, so honour the hash once everything has been measured. The first
+     refresh is too early — js/now-line.js adds its pin (over 2000px of runway
+     above the sections) only after the fonts load — so re-measure and land
+     again after the fonts and after load, unless the visitor has taken over.
+     Never land from a persistent refresh listener: scrollTo can itself cause a
+     refresh, which loops forever. */
+  var deep = window.location.hash && document.getElementById(window.location.hash.slice(1));
+  if (deep) {
+    var takenOver = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (type) {
+      window.addEventListener(type, function () { takenOver = true; }, { once: true, passive: true });
+    });
+
+    var land = function () {
+      smoother.scrollTo(deep, false, 'top ' + SMOOTH.anchorOffset + 'px');
+    };
+    // a frame later, so now-line.js's own fonts.ready handler has run
+    var landAgain = function () {
+      requestAnimationFrame(function () {
+        if (takenOver) return;
+        ScrollTrigger.refresh();
+        land();
       });
-    }
+    };
+
+    ScrollTrigger.addEventListener('refresh', function once() {
+      ScrollTrigger.removeEventListener('refresh', once);
+      land();
+    });
+    document.fonts.ready.then(landAgain);
+    if (document.readyState !== 'complete') window.addEventListener('load', landAgain);
   }
 })();
